@@ -9,4 +9,6 @@ assert(!/<(?:script|iframe)\b|(?:data-weather-url|open-meteo\.com)/i.test(weathe
 assert(!/api\.open-meteo\.com/.test(html));
 const privacy = fs.readFileSync('dist/privacidad/index.html', 'utf8');
 assert(privacy.includes('El sitio no solicita datos meteorológicos automáticamente'));
+const cookies = fs.readFileSync('dist/cookies/index.html', 'utf8');
+assert(cookies.includes('El sitio no solicita datos meteorológicos automáticamente'));
 console.log('PASS the weather section links to the official bulletin without fetching weather data.');
