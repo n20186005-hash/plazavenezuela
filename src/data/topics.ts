@@ -1685,7 +1685,7 @@ export const TOPICS: Topic[] = [
         { label: 'Zonas', value: 'Av. Casanova · Sabana Grande' },
         { label: 'Enfoque', value: 'Criterios, no locales' },
         { label: 'Recomendación', value: 'Comprobar antes' },
-        { label: 'Postura', value: 'Sin fines de lucro' }
+        { label: 'Postura', value: 'Guía independiente' }
       ],
       sections: [
         {
@@ -1796,7 +1796,7 @@ export const TOPICS: Topic[] = [
         { label: 'Zonas', value: 'Av. Casanova · Sabana Grande' },
         { label: 'Enfoque', value: 'Criterios, no locales' },
         { label: 'Recomendación', value: 'Comprobar antes' },
-        { label: 'Postura', value: 'Sin fines de lucro' }
+        { label: 'Postura', value: 'Guía independiente' }
       ],
       sections: [
         {
@@ -1913,7 +1913,7 @@ export const TOPICS: Topic[] = [
         { label: 'Zonas', value: 'Av. Casanova · Sabana Grande' },
         { label: 'Enfoque', value: 'Criterios, no locales' },
         { label: 'Recomendación', value: 'Comprobar antes' },
-        { label: 'Postura', value: 'Sin fines de lucro' }
+        { label: 'Postura', value: 'Guía independiente' }
       ],
       sections: [
         {

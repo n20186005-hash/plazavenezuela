@@ -5,7 +5,7 @@ export const siteInfo = {
   shortName: 'Plaza Venezuela',
   domain: 'plazavenezuela.org',
   description:
-    'Guía cultural y práctica, independiente y sin fines de lucro, para conocer Plaza Venezuela, su fuente, arte cinético, historia y conexiones urbanas en Caracas.',
+    'Guía cultural y práctica, independiente, para conocer Plaza Venezuela, su fuente, arte cinético, historia y conexiones urbanas en Caracas.',
   address: 'F4W7+MMM, Av. Casanova, Caracas 1052, Distrito Capital, Venezuela',
   streetAddress: 'Av. Casanova',
   locality: 'Caracas',

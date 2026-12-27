@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plaza-venezuela-cache-v2';
+const CACHE_NAME = 'plaza-venezuela-cache-v3';
 const PRECACHE_URLS = [
   '/',
   '/favicon.svg',
