@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Plaza Venezuela y sus alrededores | Mapa de Caracas';
+const description = 'Ubica 15 referencias de arte, naturaleza, agua, museos y patrimonio en Caracas y El Hatillo. Consulta los avisos oficiales de viaje.';
+const canonical = new URL('/plaza-venezuela-map/', Astro.site!).href;
+
+const sources = {
+  baq: 'https://arquitecturapanamericana.com/rehabilitacion-integral-de-la-fuente-de-plaza-venezuela-y-sus-zonas-de-injerencia/',
+  unesco: 'https://whc.unesco.org/en/list/986/',
+  jardin: 'https://www.jardinbotanicocaracas.org.ve/sectores',
+  herbario: 'https://www.jardinbotanicocaracas.org.ve/nosotros/herbario-ven',
+  patrimonio: 'https://iamvenezuela.org/2025/07/alerta-el-jardin-escultorico-del-parque-sucre-los-caobos-en-el-olvido/',
+  cultura: 'https://www.mincultura.gob.ve/eventos/inauguracion-del-museo-de-ciencias-en-caracas/',
+  sela: 'https://directorioicc.sela.org/directory/museo-de-bellas-artes/',
+  municipio: 'https://www.alcaldiaelhatillo.gob.ve/web/content/453?download=true&unique=2461d055e9092acfce04627b3fa5b8ee22d79c23#page=4',
+  iglesia: 'https://www.alcaldiaelhatillo.gob.ve/blog/noticias-1/caminata-por-la-fe-14k-a-beneficio-de-la-reconstruccion-de-la-iglesia-santa-rosalia-de-palermo-12',
+  murales: 'https://alcaldiaelhatillo.gob.ve/blog/noticias-2/conoce-la-ruta-de-murales-de-el-hatillo-77',
+  ffab: 'https://ffabucv.org/zona-rental-plaza-venezuela/',
+  metro: 'https://www.metrodecaracas.gob.ve/',
+  canada: 'https://travel.gc.ca/destinations/venezuela',
+  reinoUnido: 'https://www.gov.uk/foreign-travel-advice/venezuela',
+  eeuu: 'https://travel.state.gov/en/international-travel/travel-advisories/venezuela.html',
+  mintur: 'https://www.mintur.gob.ve/news/a38e9dc3-4877-45b9-9028-0c3681d19706'
+};
+
+type Point = {
+  name: string;
+  detail: string;
+  source: string;
+  guide?: string;
+};
+
+type Theme = {
+  id: string;
+  key: string;
+  name: string;
+  area: string;
+  color: string;
+  points: Point[];
+};
+
+const themes: Theme[] = [
+  {
+    id: 'arte', key: 'A', name: 'Arte y arquitectura', color: '#8b3d32',
+    area: 'Plaza Venezuela y Ciudad Universitaria de Caracas',
+    points: [
+      { name: 'Abra Solar', detail: 'Escultura de Alejandro Otero. La memoria de rehabilitación registra su restauración como parte del conjunto de Plaza Venezuela.', guide: '/abra-solar/', source: sources.baq },
+      { name: 'Fisicromía en homenaje a Andrés Bello', detail: 'Obra de Carlos Cruz-Diez en el conjunto de la plaza. Sus láminas cambian la percepción del color según el ángulo de observación.', guide: '/fisicromia-andres-bello/', source: sources.baq },
+      { name: 'Plaza Cubierta de la UCV', detail: 'Conjunto de arquitectura y arte moderno en el campus situado al sur del sector de Plaza Venezuela. Forma parte del bien inscrito por la UNESCO.', guide: '/ciudad-universitaria/', source: sources.unesco }
+    ]
+  },
+  {
+    id: 'ecologia', key: 'B', name: 'Ecología y colecciones', color: '#35634b',
+    area: 'Jardín Botánico de Caracas, dentro del conjunto patrimonial de la UCV',
+    points: [
+      { name: 'Palmetum', detail: 'Colección de palmas que permite distinguir especies nativas y de otras regiones. Es uno de los sectores que documenta el jardín.', guide: '/jardin-botanico/', source: sources.jardin },
+      { name: 'Bosque Tropical', detail: 'Sector de la colección viva. El inventario del jardín ubica aquí la Laguna Amazonas y señala que está por reparar.', source: sources.jardin },
+      { name: 'Herbario Nacional de Venezuela', detail: 'Colección científica de muestras secas. El instituto exige aviso previo al curador para consultar sus colecciones bajo su normativa.', source: sources.herbario }
+    ]
+  },
+  {
+    id: 'agua', key: 'C', name: 'Agua en el paisaje urbano', color: '#21617d',
+    area: 'Parque Los Caobos, Plaza Venezuela y Jardín Botánico',
+    points: [
+      { name: 'Fuente monumental Venezuela', detail: 'Obra de Ernesto Maragall conservada en el Parque Los Caobos. Su traslado explica por qué el nombre Venezuela aparece en dos fuentes distintas.', guide: '/fuente-original-los-caobos/', source: sources.patrimonio },
+      { name: 'Fuente luminosa de Plaza Venezuela', detail: 'La memoria del proyecto documenta la rehabilitación del agua, la luz y el sonido. El archivo no acredita un programa de funcionamiento vigente.', guide: '/fuente/', source: sources.baq },
+      { name: 'Laguna Venezuela', detail: 'Cuerpo de agua inventariado por el Jardín Botánico. La ficha permite identificar el sector y no informa su estado de acceso del día.', source: sources.jardin }
+    ]
+  },
+  {
+    id: 'museos', key: 'D', name: 'Museos y lectura en familia', color: '#755325',
+    area: 'Sector Bellas Artes, extremo occidental del entorno de Los Caobos',
+    points: [
+      { name: 'Plaza de los Museos', detail: 'Referencia del conjunto cultural donde se ubican los museos de Ciencias y de Bellas Artes. En el plano se agrupan los tres puntos.', guide: '/plaza-de-los-museos/', source: sources.cultura },
+      { name: 'Museo de Ciencias', detail: 'Sus colecciones permiten explicar biodiversidad y ciencias naturales. El Ministerio de Cultura sitúa su acceso principal por el sector Los Caobos.', guide: '/museo-de-ciencias/', source: sources.cultura },
+      { name: 'Museo de Bellas Artes', detail: 'Museo de artes plásticas documentado en la misma plaza. Su colección ofrece una forma de comparar materiales, épocas y técnicas.', guide: '/museo-bellas-artes/', source: sources.sela }
+    ]
+  },
+  {
+    id: 'hatillo', key: 'E', name: 'Memoria del pueblo de El Hatillo', color: '#654f80',
+    area: 'Casco histórico del municipio El Hatillo, estado Miranda, al sureste del sector de Plaza Venezuela',
+    points: [
+      { name: 'Plaza Bolívar de El Hatillo', detail: 'Centro cívico del casco histórico. La ordenanza municipal documenta su condición patrimonial y regula sus usos.', source: sources.municipio },
+      { name: 'Iglesia Santa Rosalía de Palermo', detail: 'Templo del casco histórico. La Alcaldía informó en noviembre de 2026 de una actividad para financiar su restauración estructural.', source: sources.iglesia },
+      { name: 'Entorno del Anfiteatro El Hatillo', detail: 'Referencia de la ruta de murales publicada por la Alcaldía, que sitúa aquí Una Cena Importante, de Raúl Cardozo.', source: sources.murales }
+    ]
+  }
+];
+
+const themeColor = Object.fromEntries(themes.map(({ key, color }) => [key, color]));
+const markers = [
+  { x: 116, y: 188, label: 'D1–D3', key: 'D' },
+  { x: 279, y: 193, label: 'C1', key: 'C' },
+  { x: 657, y: 176, label: 'A1–A2', key: 'A' },
+  { x: 657, y: 222, label: 'C2', key: 'C' },
+  { x: 327, y: 342, label: 'B1–B3', key: 'B' },
+  { x: 414, y: 342, label: 'C3', key: 'C' },
+  { x: 549, y: 433, label: 'A3', key: 'A' }
+];
+---
+
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <article class="site-shell regional-map">
+    <header class="map-header">
+      <p><a href="/#guias">Guías de Plaza Venezuela</a></p>
+      <h1 class="display">Plaza Venezuela y sus alrededores</h1>
+      <p class="intro">Un mapa de Caracas con cinco temas para ubicar el arte público, el Jardín Botánico, dos fuentes, los museos de Bellas Artes y el casco histórico de El Hatillo.</p>
+    </header>
+
+    <aside class="travel-note" aria-labelledby="avisos">
+      <h2 id="avisos">Avisos oficiales de viaje</h2>
+      <p>Al 30 de diciembre de 2026, <a href={sources.canada}>Canadá recomienda evitar todo viaje a Venezuela</a>, el <a href={sources.reinoUnido}>Reino Unido desaconseja los viajes no esenciales a Caracas</a> y <a href={sources.eeuu}>Estados Unidos recomienda reconsiderar los viajes al país</a>. Los avisos responden a riesgos de seguridad y pueden cambiar. Este mapa documenta lugares y conexiones de la ciudad para consulta histórica y geográfica.</p>
+      <p><a href={sources.mintur}>El Ministerio de Turismo anunció la reapertura del teleférico Warairarepano el 26 de diciembre</a> tras trabajos posteriores a los sismos. El anuncio se refiere a esa instalación. Consulta las indicaciones de tu autoridad consular y de los operadores si ya estás en Caracas y necesitas desplazarte.</p>
+    </aside>
+
+    <section aria-labelledby="plano">
+      <h2 id="plano" class="display">Mapa de referencia</h2>
+      <figure>
+        <figcaption id="map-description">Norte arriba. Esquema por sectores, sin escala. Los códigos ubican grupos de puntos y el recuadro de El Hatillo tiene un alcance distinto. Desliza el mapa horizontalmente en pantallas estrechas o usa el índice por tema.</figcaption>
+        <div class="map-scroll" tabindex="0" role="region" aria-labelledby="plano" aria-describedby="map-description">
+          <svg viewBox="0 0 900 610" aria-hidden="true" focusable="false" class="map-drawing">
+            <rect width="900" height="610" fill="#faf6eb" />
+            <path d="M0 115Q118 58 184 94T361 81Q472 19 553 66T731 74Q831 37 900 67V0H0Z" fill="#e3ead9" />
+            <path d="M0 114Q118 57 184 93T361 80Q472 18 553 65T731 73Q831 36 900 66" fill="none" stroke="#aabc9e" stroke-width="2" />
+            <g fill="none" stroke="#e0d7c6" stroke-width="2" aria-hidden="true">
+              <path d="M0 134H900M0 268H900M0 405H634M0 520H634" />
+              <path d="M180 110V263M370 112V266M572 110V265M779 100V312M198 322V550M470 312V559" />
+            </g>
+            <rect x="53" y="144" width="142" height="100" rx="16" fill="#f2e5cc" />
+            <path d="M212 149Q297 116 376 163L369 248H210Z" fill="#dce7cf" />
+            <rect x="576" y="139" width="168" height="111" rx="16" fill="#f1e0d4" />
+            <path d="M233 309Q306 270 395 299L465 321L458 389H252Z" fill="#dce7cf" />
+            <rect x="471" y="393" width="154" height="96" rx="16" fill="#f1e0d4" />
+            <path d="M-10 303C157 322 190 268 346 276S606 316 709 268S853 250 910 259" fill="none" stroke="#91bbc8" stroke-width="8" />
+            <g fill="#283834" font-size="16" text-anchor="middle">
+              <text x="121" y="169">Bellas Artes</text>
+              <text x="287" y="171">Parque Los Caobos</text>
+              <text x="663" y="160">Plaza Venezuela</text>
+              <text x="785" y="204">Zona Rental</text>
+              <text x="807" y="227" font-size="14">Sabana Grande →</text>
+              <text x="346" y="375">Jardín Botánico</text>
+              <text x="55" y="332" fill="#285a6c">Río Guaire</text>
+              <text x="548" y="472">Campus UCV</text>
+            </g>
+            <g transform="translate(820 22)" fill="#253630" text-anchor="middle">
+              <text x="18" y="18" font-size="16" font-weight="bold">N</text>
+              <path d="M18 27l-9 21 9-4 9 4z" />
+            </g>
+            {markers.map(({ x, y, label, key }) => (
+              <g transform={'translate(' + x + ' ' + y + ')'}>
+                <rect x="-31" y="-14" width="62" height="28" rx="14" fill={themeColor[key]} />
+                <text text-anchor="middle" y="5" font-size="14" font-weight="bold" fill="white">{label}</text>
+              </g>
+            ))}
+            <g transform="translate(652 345)">
+              <rect width="223" height="205" rx="15" fill="#efe8f4" stroke="#9b85ac" stroke-width="2" stroke-dasharray="5 5" />
+              <text x="17" y="31" font-size="17" font-weight="bold" fill="#3f3151">El Hatillo · Miranda</text>
+              <text x="17" y="54" font-size="14" fill="#3f3151">Recuadro hacia el sureste</text>
+              <rect x="17" y="74" width="65" height="30" rx="15" fill={themeColor.E} />
+              <text x="49.5" y="94" font-size="14" font-weight="bold" text-anchor="middle" fill="white">E1–E3</text>
+              <g fill="#283834" font-size="14">
+                <text x="17" y="127">Plaza Bolívar</text>
+                <text x="17" y="150">Iglesia Santa Rosalía</text>
+                <text x="17" y="173">Entorno del anfiteatro</text>
+              </g>
+            </g>
+            <text x="32" y="574" fill="#45554b" font-size="15">Caracas · sectores y referencias, sin trazado peatonal</text>
+          </svg>
+        </div>
+      </figure>
+      <nav class="theme-index" aria-label="Índice de temas">
+        <ul>
+          {themes.map((theme) => (
+            <li><a href={'#' + theme.id}><span class="key" style={{ backgroundColor: theme.color }}>{theme.key}</span>{theme.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+
+    <div class="themes">
+      {themes.map((theme) => (
+        <section id={theme.id} class="theme">
+          <h2 class="display"><span class="key" style={{ backgroundColor: theme.color }}>{theme.key}</span>{theme.name}</h2>
+          <p>{theme.area}</p>
+          <ol>
+            {theme.points.map((point, index) => (
+              <li>
+                <h3><span class="point-key">{theme.key}{index + 1}</span>{point.name}</h3>
+                <p>{point.detail}</p>
+                <p class="point-links"><a href={point.source}>Fuente de {point.name}</a>{point.guide && <> · <a href={point.guide}>Guía del sitio</a></>}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+
+    <section class="reading" aria-labelledby="transporte">
+      <h2 id="transporte" class="display">Cómo leer las conexiones</h2>
+      <p>La <a href={sources.ffab}>Fundación Fondo Andrés Bello de la UCV</a> documenta las líneas 1, 3 y 4 en el entorno de las estaciones Plaza Venezuela y Zona Rental. La línea 1 es el eje de referencia entre Plaza Venezuela y el sector Bellas Artes. Zona Rental es una estación distinta, vinculada a la línea 4. El <a href={sources.metro}>Metro de Caracas</a> es el operador de la red.</p>
+      <p>El <a href={sources.eeuu}>Departamento de Estado de EE. UU.</a> desaconseja utilizar buses urbanos y el metro en Caracas. Las estaciones se señalan solo como referencias históricas y geográficas.</p>
+      <p>El Guaire separa sectores del esquema. La cercanía entre dos puntos no identifica un cruce peatonal. El Hatillo corresponde a otro municipio y el recuadro no representa una prolongación del Metro ni un recorrido a pie desde Plaza Venezuela.</p>
+    </section>
+
+    <section class="reading faq" aria-labelledby="preguntas">
+      <h2 id="preguntas" class="display">Preguntas frecuentes</h2>
+      <dl>
+        <dt>¿Cuál es la diferencia entre la fuente de Los Caobos y la de Plaza Venezuela?</dt>
+        <dd>Los Caobos alberga la fuente monumental de Ernesto Maragall. La que aparece en Plaza Venezuela es el conjunto luminotécnico documentado en la rehabilitación. El mapa marca ambas por separado.</dd>
+        <dt>¿El Jardín Botánico y la Plaza Cubierta son el mismo lugar?</dt>
+        <dd>Son sectores distintos dentro del bien patrimonial Ciudad Universitaria de Caracas. El jardín reúne colecciones botánicas y la Plaza Cubierta es un conjunto arquitectónico del campus.</dd>
+        <dt>¿Qué estaciones se documentan junto a Plaza Venezuela?</dt>
+        <dd>Plaza Venezuela y Zona Rental. La documentación de la fundación de la UCV sitúa allí accesos de las líneas 1, 3 y 4. Para el funcionamiento del día, usa información del operador.</dd>
+        <dt>¿Por qué El Hatillo está en un recuadro?</dt>
+        <dd>El casco de El Hatillo está al sureste, en el estado Miranda. Su recuadro reúne tres referencias del pueblo y permite leerlas sin confundirlas con el entorno inmediato de la plaza.</dd>
+      </dl>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .regional-map { padding-block: clamp(2rem, 5vw, 5rem); overflow-wrap: anywhere; }
+  .regional-map a { text-decoration: underline; text-underline-offset: .2em; }
+  .map-header { max-width: 52rem; margin-bottom: 2rem; }
+  .map-header h1 { font-size: clamp(2.8rem, 7vw, 6rem); margin-block: .75rem 1.25rem; }
+  .intro { max-width: 43rem; font-size: 1.15rem; line-height: 1.7; }
+  .travel-note { background: #fff6df; border: 1px solid #a98d59; border-inline-start-width: .3rem; padding: clamp(1rem, 3vw, 2rem); margin-bottom: 3rem; }
+  .travel-note h2 { font-size: 1.2rem; font-weight: 800; }
+  .travel-note p, .reading p { max-width: 72ch; margin-top: .7rem; line-height: 1.7; }
+  .regional-map h2.display { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; }
+  figure { margin-top: .8rem; }
+  figcaption { max-width: 78ch; line-height: 1.6; margin-bottom: .75rem; }
+  .map-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #9c9889; border-radius: .8rem; background: #faf6eb; }
+  .map-scroll:focus-visible { outline: 3px solid #146fa6; outline-offset: 3px; }
+  .map-drawing { display: block; width: 100%; min-width: 900px; height: auto; }
+  .theme-index ul { display: flex; flex-wrap: wrap; gap: .5rem .9rem; margin-top: .9rem; }
+  .theme-index a { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding-inline: .25rem; }
+  .key { display: inline-grid; place-items: center; color: white; font: 800 .875rem/1 var(--font-sans); inline-size: 1.8rem; block-size: 1.8rem; border-radius: 50%; flex: none; }
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; margin-block: 2.5rem; }
+  .theme { border: 1px solid #c9c4b8; background: #fffefa; padding: clamp(1rem, 3vw, 1.8rem); scroll-margin-top: 6rem; }
+  .theme h2, .theme h3 { display: flex; align-items: baseline; gap: .55rem; }
+  .theme h3 { font-size: 1rem; font-weight: 800; }
+  .theme > p { margin-top: .6rem; }
+  .theme li { border-top: 1px solid #ded9cf; padding-top: .8rem; margin-top: .9rem; }
+  .theme li p { margin-top: .45rem; line-height: 1.55; }
+  .point-key { font-size: .85rem; flex: none; }
+  .point-links { font-size: .9rem; }
+  .reading { margin-top: 2.5rem; }
+  .faq dt { font-weight: 800; margin-top: 1.2rem; }
+  .faq dd { max-width: 72ch; margin: .3rem 0 0; line-height: 1.65; }
+</style>
